@@ -1,6 +1,6 @@
 # Bunk Buddy — 75% Attendance Calculator
 
-> **Web Development Internship — Level 1, Task 2**  
+> **Web Development Internship — Level 1, Task 2**  (Basic Task)
 > A student-friendly attendance tracker that calculates your current attendance percentage, tells you how many classes you can safely bunk above 75%, or how many consecutive classes you must attend to recover if you fall below 75%.
 
 ---

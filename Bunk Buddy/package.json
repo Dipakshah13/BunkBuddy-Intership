@@ -1,0 +1,17 @@
+{
+  "name": "bunk-buddy",
+  "version": "1.0.0",
+  "description": "Level 1 - Task 2: Bunk Buddy 75% Attendance Calculator",
+  "scripts": {
+    "watch:css": "tailwindcss -i ./css/input.css -o ./css/output.css --watch",
+    "build:css": "tailwindcss -i ./css/input.css -o ./css/output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

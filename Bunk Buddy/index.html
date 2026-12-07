@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bunk Buddy — 75% Attendance Calculator</title>
+
+  <!-- Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="./css/output.css" />
+
+  <!-- Your JavaScript files (loaded in order with defer so file:// works too) -->
+  <script defer src="./js/math.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+
+<body class="page-body">
+  <div class="bg-glow"></div>
+
+  <main class="page-container">
+    <!-- Header -->
+    <header class="page-header">
+      <span class="hero-badge">75% Attendance Rule</span>
+      <h1 class="page-title">Bunk Buddy</h1>
+      <p class="page-subtitle">
+        Know exactly where you stand—how many classes you can safely skip, or how many you need in a row to recover.
+      </p>
+    </header>
+
+    <!-- MVP Section: Quick Attendance Calculator -->
+    <section aria-labelledby="calculator-heading" class="card">
+      <div class="section-header">
+        <h2 id="calculator-heading" class="section-title">Quick Calculator</h2>
+        <button id="reset-btn" type="button" class="btn-secondary">Reset</button>
+      </div>
+
+      <!-- Inputs -->
+      <div class="inputs-grid">
+        <div>
+          <label for="total-classes" class="field-label">Total Classes Held</label>
+          <input id="total-classes" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 100"
+            class="input-field" />
+        </div>
+
+        <div>
+          <label for="attended-classes" class="field-label">Classes Attended</label>
+          <input id="attended-classes" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 80"
+            class="input-field" />
+        </div>
+      </div>
+
+      <!-- Validation Error Slot -->
+      <p id="error-message" role="alert" aria-live="polite" class="error-banner"></p>
+
+      <!-- Result Card (data-status: neutral | safe | warning | danger) -->
+      <div id="result-card" data-status="neutral" class="group status-card">
+        <div class="result-top-row">
+          <span id="status-badge" class="status-badge">Waiting for Input</span>
+          <span id="percentage-value" class="percentage-text">0.00%</span>
+        </div>
+
+        <!-- Progress Bar with 75% Threshold Marker -->
+        <div class="progress-track">
+          <div id="progress-bar-fill" class="progress-fill"></div>
+          <div title="75% Minimum Requirement" class="progress-marker">
+            <span class="progress-marker-label">75%</span>
+          </div>
+        </div>
+
+        <p id="action-message" class="action-text">
+          Enter your total and attended classes above to see where you stand.
+        </p>
+      </div>
+    </section>
+
+    <!-- Level-Up Section: Multi-Subject Tracker -->
+    <section aria-labelledby="subjects-heading" class="card card-spaced">
+      <div class="section-header">
+        <div>
+          <h2 id="subjects-heading" class="section-title">Subject-Wise Tracker</h2>
+          <p class="section-subtitle">
+            Level-Up: Track each subject separately and save automatically.
+          </p>
+        </div>
+
+        <!-- Overall Summary Pill -->
+        <div id="overall-summary" class="summary-pill">
+          <span class="summary-label">Overall:</span>
+          <span id="overall-percentage" class="summary-percentage">0.00%</span>
+          <span id="overall-counts" class="summary-counts">(0 / 0)</span>
+        </div>
+      </div>
+
+      <!-- Add Subject Form -->
+      <form id="subject-form" class="subject-form" novalidate>
+        <div class="col-name">
+          <label for="subject-name" class="sr-only">Subject Name</label>
+          <input id="subject-name" type="text" placeholder="Subject (e.g. DSA)" class="input-compact" />
+        </div>
+
+        <div class="col-num">
+          <label for="subject-total" class="sr-only">Total Classes</label>
+          <input id="subject-total" type="number" min="0" step="1" inputmode="numeric" placeholder="Total"
+            class="input-compact" />
+        </div>
+
+        <div class="col-num">
+          <label for="subject-attended" class="sr-only">Attended Classes</label>
+          <input id="subject-attended" type="number" min="0" step="1" inputmode="numeric" placeholder="Attended"
+            class="input-compact" />
+        </div>
+
+        <div class="col-submit">
+          <button type="submit" class="btn-primary">+ Add Subject</button>
+        </div>
+      </form>
+
+      <!-- Form Error Slot -->
+      <p id="subject-error" role="alert" aria-live="polite" class="error-banner"></p>
+
+      <!-- Empty State -->
+      <p id="empty-subjects" class="empty-state">
+        No subjects added yet. Add your first subject above!
+      </p>
+
+      <!-- Subjects List Container (Rendered by your JS) -->
+      <ul id="subjects-list" class="subjects-list"></ul>
+    </section>
+  </main>
+</body>
+
+</html>
